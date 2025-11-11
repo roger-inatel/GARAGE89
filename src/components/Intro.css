@@ -1,0 +1,238 @@
+.intro {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 20px 80px;
+  background: 
+    linear-gradient(135deg, rgba(10, 10, 10, 0.95) 0%, rgba(26, 26, 26, 0.85) 100%),
+    radial-gradient(circle at 20% 80%, rgba(224, 30, 30, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+}
+
+.intro-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(224, 30, 30, 0.03) 2px,
+      rgba(224, 30, 30, 0.03) 4px
+    );
+  animation: slideBackground 20s linear infinite;
+}
+
+@keyframes slideBackground {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(50px);
+  }
+}
+
+.intro-content {
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+  animation: fadeIn 1s ease-out;
+  padding: 0 15px;
+}
+
+.intro-logo {
+  margin-bottom: 40px;
+  animation: slideInLeft 1s ease-out;
+}
+
+.intro-logo img {
+  max-width: min(500px, 90vw);
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 30px rgba(224, 30, 30, 0.3));
+}
+
+.intro-title {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  animation: slideInRight 1s ease-out;
+  padding: 0 10px;
+}
+
+.intro-title .highlight {
+  color: var(--color-red);
+  display: block;
+  background: linear-gradient(90deg, var(--color-red), var(--color-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-top: 10px;
+}
+
+.intro-subtitle {
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  font-weight: 300;
+  color: var(--color-white-off);
+  margin-bottom: 40px;
+  line-height: 1.8;
+  animation: fadeIn 1.2s ease-out;
+  padding: 0 15px;
+}
+
+.intro-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeIn 1.4s ease-out;
+  padding: 0 10px;
+}
+
+.intro-buttons .btn {
+  min-width: 200px;
+}
+
+/* Indicador de scroll */
+.intro-scroll {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-white);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  animation: fadeIn 2s ease-out;
+}
+
+.scroll-line {
+  width: 2px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--color-red), transparent);
+  animation: scrollAnimation 2s infinite;
+}
+
+@keyframes scrollAnimation {
+  0%, 100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .intro {
+    padding: 100px 15px 70px;
+    min-height: calc(100vh - 60px);
+  }
+
+  .intro-logo {
+    margin-bottom: 30px;
+  }
+
+  .intro-logo img {
+    max-width: min(350px, 85vw);
+  }
+
+  .intro-title {
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+
+  .intro-subtitle {
+    margin-bottom: 35px;
+  }
+
+  .intro-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .intro-buttons .btn {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .intro-scroll {
+    bottom: 25px;
+    font-size: 0.7rem;
+  }
+
+  .scroll-line {
+    height: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .intro {
+    padding: 90px 12px 60px;
+  }
+
+  .intro-logo img {
+    max-width: min(280px, 80vw);
+  }
+
+  .intro-title {
+    letter-spacing: 0.5px;
+  }
+
+  .intro-subtitle br {
+    display: none;
+  }
+
+  .intro-scroll {
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .intro {
+    padding: 85px 10px 50px;
+  }
+
+  .intro-logo img {
+    max-width: min(250px, 75vw);
+  }
+
+  .intro-buttons {
+    gap: 10px;
+  }
+}
+
+/* Otimização para telas curtas */
+@media (max-height: 700px) {
+  .intro {
+    min-height: auto;
+    padding: 100px 20px 50px;
+  }
+
+  .intro-logo img {
+    max-width: 300px;
+  }
+
+  .intro-scroll {
+    display: none;
+  }
+}
